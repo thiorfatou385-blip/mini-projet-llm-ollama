@@ -61,7 +61,7 @@ mini-projet-llm-ollama/
    ```
 3. **Cloner le dépôt et installer les dépendances** (Python 3.10 ou plus récent) :
    ```bash
-   git clone https://github.com/<votre-compte>/mini-projet-llm-ollama.git
+   git clone https://github.com/thiorfatou385-blip/mini-projet-llm-ollama.git
    cd mini-projet-llm-ollama
    python -m venv .venv
    .venv\Scripts\activate            # Linux/macOS : source .venv/bin/activate
