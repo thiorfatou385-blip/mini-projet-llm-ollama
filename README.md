@@ -40,7 +40,10 @@ mini-projet-llm-ollama/
 │   ├── __init__.py
 │   └── history.py    # historique, export TXT, SQLite
 └── screenshots/
-    └── interface.png
+    ├── interface.png         # interface Streamlit
+    ├── terminal-ollama.png   # essais d'Ollama (Partie 1)
+    ├── console.png           # version console
+    └── erreur-connexion.png  # gestion des erreurs
 ```
 
 | Fichier | Rôle |
