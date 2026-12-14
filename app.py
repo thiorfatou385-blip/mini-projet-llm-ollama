@@ -3,12 +3,36 @@
 import time
 
 import streamlit as st
+import streamlit.components.v1 as components
 
 import config
 import llm
 from utils import history as hist
 
 st.set_page_config(page_title="Assistant LLM local", page_icon="🤖", layout="centered")
+
+# Streamlit déclare ses pages en anglais (lang="en"). Le navigateur propose alors de
+# « traduire » ce texte français, ce qui modifie la page à l'insu de Streamlit et provoque
+# l'erreur « Failed to execute 'removeChild' on 'Node' ». On déclare donc la page en
+# français et on interdit la traduction automatique.
+components.html(
+    """<script>
+    const doc = window.parent.document;
+    doc.documentElement.lang = "fr";
+    doc.documentElement.setAttribute("translate", "no");
+    doc.body.classList.add("notranslate");
+    if (!doc.querySelector('meta[name="google"]')) {
+        const meta = doc.createElement("meta");
+        meta.name = "google";
+        meta.content = "notranslate";
+        doc.head.appendChild(meta);
+    }
+    // ce bloc invisible ne doit pas occuper de place dans la page
+    const box = window.frameElement && window.frameElement.closest('[data-testid="stElementContainer"]');
+    if (box) box.style.display = "none";
+    </script>""",
+    height=0,
+)
 
 
 # ---------- État de session ----------
