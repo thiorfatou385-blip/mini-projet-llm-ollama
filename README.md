@@ -102,10 +102,10 @@ ollama run qwen3.5:2b --think=false "Écris un haïku sur la mer."
 
 | Requête | Réponse du modèle | Temps |
 |---|---|---|
-| Écris un haïku sur la mer. | « L'eau bouillonne, les vagues s'engagent, le vent soufflera fort. 🌊🌬️🌊 » | ~10 s (premier appel, chargement du modèle compris) |
-| Traduis en anglais : Le savoir est une lumière. | « Wisdom is light. » | ~3 s |
+| Écris un haïku sur la mer. | « Océan bleu émeraude, / Laves de sable qu'il lave à l'horizon, / Mouvement calme dans les vagues. » | ~10 s (premier appel, chargement du modèle compris) |
+| Traduis en anglais : Le savoir est une lumière. | « Wisdom is a light. » | ~3 s |
 | Combien font 17 x 23 ? Réponds seulement par le nombre. | « 391 » (correct) | ~3 s |
-| Je m'appelle Awa… puis : Comment je m'appelle ? | « Awa. » : le contexte est bien conservé par l'application | ~3 s |
+| Je m'appelle Awa… puis : Comment je m'appelle ? (via `cli.py`) | « Tu m'appelles Awa. » : le contexte est bien conservé par l'application | ~3 s |
 
 On constate que le modèle répond correctement aux tâches simples (traduction, calcul), mais qu'il ne respecte pas la forme stricte d'un haïku (5-7-5). Il lui arrive aussi de proposer un code d'exemple qui utilise une autre API que celle demandée. Ces limites sont normales pour un modèle de seulement 2 milliards de paramètres.
 
@@ -157,8 +157,22 @@ Les erreurs réseau (`ConnectionError`, `Timeout`, code HTTP 404 pour un modèle
 
 ## Captures d'écran
 
+**Interface Streamlit : conversation avec le modèle**
+
 ![Interface Streamlit](screenshots/interface.png)
+
+**Partie 1 : installation et essais d'Ollama dans le terminal**
+
+![Essais Ollama dans le terminal](screenshots/terminal-ollama.png)
+
+**Version console (`cli.py`) : contexte conservé, historique, changement de modèle, erreur gérée**
+
+![Version console](screenshots/console.png)
+
+**Gestion des erreurs : Ollama injoignable**
+
+![Erreur de connexion](screenshots/erreur-connexion.png)
 
 ## Auteur
 
-Projet individuel : mini-projet Python « LLM et Ollama ».
+**Fatou Thior** : projet individuel, mini-projet Python « LLM et Ollama ».
